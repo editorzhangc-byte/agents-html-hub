@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>周报 · 周刊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* =============================================
+     CSS Variables — warm editorial palette
+     ============================================= */
+  :root {
+    --color-bg: #f7f4ef;
+    --color-card: #ffffff;
+    --color-text: #1e1e1e;
+    --color-text-soft: #6b6558;
+    --color-primary: #2d4a3e;
+    --color-primary-light: #e6efe9;
+    --color-accent: #c9952e;
+    --color-accent-soft: #f5ede0;
+    --color-line: #e5dfd6;
+    --color-line-light: #f0ebe3;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(0,0,0,.04), 0 1px 4px rgba(0,0,0,.03);
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'Outfit', -apple-system, sans-serif;
+  }
+
+  /* =============================================
+     Reset & Base
+     ============================================= */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;
+    padding: 40px 20px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  /* =============================================
+     Toolbar
+     ============================================= */
+  .toolbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .toolbar button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: var(--color-card);
+    color: var(--color-text-soft);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all .2s;
+  }
+
+  .toolbar button:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+
+  .toolbar button svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* =============================================
+     Report Card (outer frame)
+     ============================================= */
+  .report {
+    background: var(--color-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  /* =============================================
+     Header Stripe
+     ============================================= */
+  .report-header {
+    background: var(--color-primary);
+    padding: 32px 44px 28px;
+    color: #fff;
+  }
+
+  .report-header__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .report-header__title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+  }
+
+  .report-header__title em {
+    font-style: italic;
+    color: var(--color-accent);
+  }
+
+  .report-header__meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .report-header__meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .report-header__meta-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    opacity: .55;
+    font-weight: 500;
+  }
+
+  .report-header__meta-value {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .report-header__meta-value[contenteditable] {
+    border-bottom: 1px dashed rgba(255,255,255,.25);
+    outline: none;
+    min-width: 80px;
+  }
+
+  .report-header__meta-value[contenteditable]:focus {
+    border-bottom-color: var(--color-accent);
+  }
+
+  /* =============================================
+     Body
+     ============================================= */
+  .report-body {
+    padding: 36px 44px 44px;
+  }
+
+  /* =============================================
+     Summary Section
+     ============================================= */
+  .summary {
+    margin-bottom: 36px;
+  }
+
+  .summary__label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--color-text-soft);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .summary__content {
+    font-family: var(--font-display);
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--color-text);
+    padding: 12px 16px;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-accent-soft);
+    border-radius: 0 8px 8px 0;
+    outline: none;
+    min-height: 60px;
+    transition: background .2s;
+  }
+
+  .summary__content:focus {
+    background: #f8f0e0;
+  }
+
+  .summary__content:empty::before {
+    content: '用一句话概括本周的重点成果……';
+    color: #c5bca8;
+  }
+
+  /* =============================================
+     Section
+     ============================================= */
+  .section {
+    margin-bottom: 36px;
+  }
+
+  .section:last-child { margin-bottom: 0; }
+
+  .section__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-line-light);
+  }
+
+  .section__title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--color-primary);
+  }
+
+  .section__title small {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-text-soft);
+    margin-left: 8px;
+  }
+
+  .section__action {
+    font-size: 12px;
+    color: var(--color-text-soft);
+    cursor: pointer;
+    font-weight: 500;
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    padding: 4px 10px;
+    border-radius: 6px;
+    transition: all .15s;
+  }
+
+  .section__action:hover {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  /* =============================================
+     Item List (tasks / issues)
+     ============================================= */
+  .item-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .item-list__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    transition: background .15s;
+    cursor: default;
+  }
+
+  .item-list__item:hover {
+    background: var(--color-bg);
+  }
+
+  .item-list__item--done .item-list__text {
+    text-decoration: line-through;
+    color: var(--color-text-soft);
+  }
+
+  .item-list__checkbox {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--color-line);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s;
+    background: transparent;
+  }
+
+  .item-list__checkbox:hover {
+    border-color: var(--color-accent);
+  }
+
+  .item-list__checkbox--checked {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  .item-list__checkbox--checked::after {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translateY(-1px);
+  }
+
+  .item-list__text {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.6;
+    outline: none;
+    min-height: 22px;
+    padding: 0 2px;
+    border-radius: 4px;
+    transition: background .15s;
+  }
+
+  .item-list__text:focus {
+    background: #f3f0e9;
+  }
+
+  .item-list__text:empty::before {
+    content: '输入事项……';
+    color: #c5bca8;
+  }
+
+  .item-list__delete {
+    opacity: 0;
+    width: 22px;
+    height: 22px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #b5aea0;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all .15s;
+    flex-shrink: 0;
+  }
+
+  .item-list__item:hover .item-list__delete {
+    opacity: 1;
+  }
+
+  .item-list__delete:hover {
+    background: #fee;
+    color: #c44;
+  }
+
+  /* =============================================
+     Empty State
+     ============================================= */
+  .empty-state {
+    text-align: center;
+    padding: 20px;
+    color: #c5bca8;
+    font-size: 13px;
+    border: 1px dashed var(--color-line);
+    border-radius: 8px;
+  }
+
+  /* =============================================
+     Footer
+     ============================================= */
+  .report-footer {
+    padding: 20px 44px;
+    border-top: 1px solid var(--color-line-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--color-text-soft);
+  }
+
+  .report-footer__status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .report-footer__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  /* =============================================
+     Print Styles
+     ============================================= */
+  @media print {
+    body {
+      padding: 0;
+      background: #fff;
+    }
+
+    .toolbar { display: none; }
+
+    .report {
+      box-shadow: none;
+      border-radius: 0;
+    }
+
+    .report-header {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .report-header__meta-value[contenteditable],
+    .summary__content[contenteditable],
+    .item-list__text[contenteditable] {
+      border-bottom: none;
+    }
+
+    .item-list__item:hover { background: transparent; }
+    .item-list__delete { display: none; }
+    .item-list__checkbox { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section__action { display: none; }
+
+    .report-body { padding: 28px 44px 36px; }
+  }
+
+  /* =============================================
+     Responsive
+     ============================================= */
+  @media (max-width: 640px) {
+    body { padding: 16px 12px; }
+    .report-header { padding: 24px 20px; }
+    .report-header__title { font-size: 26px; }
+    .report-body { padding: 24px 20px; }
+    .report-footer { padding: 16px 20px; }
+    .report-header__top { flex-direction: column; }
+    .summary__content { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <button onclick="handlePrint()" title="打印 / 导出 PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+      打印 / PDF
+    </button>
+    <button onclick="clearAll()" title="清空内容">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+      清空
+    </button>
+  </div>
+
+  <!-- Report -->
+  <div class="report">
+
+    <!-- Header -->
+    <div class="report-header">
+      <div class="report-header__top">
+        <div class="report-header__title">
+          周报 · <em>周刊</em>
+        </div>
+        <div class="report-header__meta">
+          <div class="report-header__meta-item">
+            <span class="report-header__meta-label">周次</span>
+            <span class="report-header__meta-value" contenteditable="true" id="weekNum">第 W22 周</span>
+          </div>
+          <div class="report-header__meta-item">
+            <span class="report-header__meta-label">日期</span>
+            <span class="report-header__meta-value" contenteditable="true" id="dateRange">2026.05.25 — 05.31</span>
+          </div>
+          <div class="report-header__meta-item">
+            <span class="report-header__meta-label">姓名</span>
+            <span class="report-header__meta-value" contenteditable="true" id="author">________</span>
+          </div>
+          <div class="report-header__meta-item">
+            <span class="report-header__meta-label">部门</span>
+            <span class="report-header__meta-value" contenteditable="true" id="department">________</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="report-body">
+
+      <!-- Summary -->
+      <div class="summary">
+        <div class="summary__label">本周概要</div>
+        <div class="summary__content" contenteditable="true" id="summary"></div>
+      </div>
+
+      <!-- Accomplishments -->
+      <div class="section" id="section-accomplishments">
+        <div class="section__header">
+          <h2 class="section__title">
+            工作成果
+            <small>已完成事项</small>
+          </h2>
+          <button class="section__action" onclick="addItem('accomplishments')">+ 添加事项</button>
+        </div>
+        <ul class="item-list" id="list-accomplishments">
+          <li class="item-list__item item-list__item--done" data-idx="0">
+            <span class="item-list__checkbox item-list__checkbox--checked" onclick="toggleDone(this)"></span>
+            <span class="item-list__text" contenteditable="true">完成模块 A 核心功能开发与自测</span>
+            <button class="item-list__delete" onclick="deleteItem(this)" title="删除">×</button>
+          </li>
+          <li class="item-list__item item-list__item--done" data-idx="1">
+            <span class="item-list__checkbox item-list__checkbox--checked" onclick="toggleDone(this)"></span>
+            <span class="item-list__text" contenteditable="true">修复线上反馈的 3 个 P0 级 bug</span>
+            <button class="item-list__delete" onclick="deleteItem(this)" title="删除">×</button>
+          </li>
+          <li class="item-list__item" data-idx="2">
+            <span class="item-list__checkbox" onclick="toggleDone(this)"></span>
+            <span class="item-list__text" contenteditable="true">与设计团队对齐 v2.3 交互方案</span>
+            <button class="item-list__delete" onclick="deleteItem(this)" title="删除">×</button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Next Week Plan -->
+      <div class="section" id="section-plans">
+        <div class="section__header">
+          <h2 class="section__title">
+            下周计划
+            <small>待推进事项</small>
+          </h2>
+          <button class="section__action" onclick="addItem('plans')">+ 添加事项</button>
+        </div>
+        <ul class="item-list" id="list-plans">
+          <li class="item-list__item" data-idx="0">
+            <span class="item-list__checkbox" onclick="toggleDone(this)"></span>
+            <span class="item-list__text" contenteditable="true">启动模块 B 技术方案设计与评审</span>
+            <button class="item-list__delete" onclick="deleteItem(this)" title="删除">×</button>
+          </li>
+          <li class="item-list__item" data-idx="1">
+            <span class="item-list__checkbox" onclick="toggleDone(this)"></span>
+            <span class="item-list__text" contenteditable="true">完成性能优化方案的第一轮验证</span>
+            <button class="item-list__delete" onclick="deleteItem(this)" title="删除">×</button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Issues / Blockers -->
+      <div class="section" id="section-issues">
+        <div class="section__header">
+          <h2 class="section__title">
+            风险 & 卡点
+            <small>需要协调的问题</small>
+          </h2>
+          <button class="section__action" onclick="addItem('issues')">+ 添加事项</button>
+        </div>
+        <ul class="item-list" id="list-issues">
+          <li class="item-list__item" data-idx="0">
+            <span class="item-list__checkbox" onclick="toggleDone(this)"></span>
+            <span class="item-list__text" contenteditable="true">依赖的第三方 SDK 新版本尚未发布，影响集成进度</span>
+            <button class="item-list__delete" onclick="deleteItem(this)" title="删除">×</button>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="report-footer">
+      <div class="report-footer__status">
+        <span class="report-footer__dot"></span>
+        草稿 · 点击任意文字可编辑
+      </div>
+      <span>自动保存至本地</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =============================================
+  //  Item Management
+  // =============================================
+
+  function addItem(listId) {
+    const list = document.getElementById('list-' + listId);
+    const li = document.createElement('li');
+    li.className = 'item-list__item';
+    li.innerHTML = `
+      <span class="item-list__checkbox" onclick="toggleDone(this)"></span>
+      <span class="item-list__text" contenteditable="true"></span>
+      <button class="item-list__delete" onclick="deleteItem(this)" title="删除">×</button>
+    `;
+    list.appendChild(li);
+    // focus the new item
+    const text = li.querySelector('.item-list__text');
+    text.focus();
+    // place cursor at start
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    range.collapse(false);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    saveState();
+  }
+
+  function deleteItem(btn) {
+    const li = btn.closest('.item-list__item');
+    if (li) {
+      li.style.transition = 'all .2s';
+      li.style.opacity = '0';
+      li.style.transform = 'translateX(20px)';
+      setTimeout(() => { li.remove(); saveState(); }, 200);
+    }
+  }
+
+  function toggleDone(checkbox) {
+    checkbox.classList.toggle('item-list__checkbox--checked');
+    const li = checkbox.closest('.item-list__item');
+    if (li) li.classList.toggle('item-list__item--done');
+    saveState();
+  }
+
+  // =============================================
+  //  Print
+  // =============================================
+
+  function handlePrint() {
+    // ensure all contenteditable blur
+    document.querySelectorAll('[contenteditable]').forEach(el => el.blur());
+    window.print();
+  }
+
+  // =============================================
+  //  Clear All
+  // =============================================
+
+  function clearAll() {
+    if (!confirm('确定清空所有内容？此操作不可撤销。')) return;
+
+    document.getElementById('summary').innerHTML = '';
+
+    ['accomplishments', 'plans', 'issues'].forEach(id => {
+      document.getElementById('list-' + id).innerHTML = '';
+    });
+
+    // reset header fields
+    document.getElementById('weekNum').textContent = '第 W__ 周';
+    document.getElementById('dateRange').textContent = '____.__.__ — __.__.__';
+    document.getElementById('author').textContent = '________';
+    document.getElementById('department').textContent = '________';
+
+    saveState();
+  }
+
+  // =============================================
+  //  Auto-save (localStorage)
+  // =============================================
+
+  function saveState() {
+    const data = {
+      weekNum:     document.getElementById('weekNum').innerHTML,
+      dateRange:   document.getElementById('dateRange').innerHTML,
+      author:      document.getElementById('author').innerHTML,
+      department:  document.getElementById('department').innerHTML,
+      summary:     document.getElementById('summary').innerHTML,
+      accomplishments: document.getElementById('list-accomplishments').innerHTML,
+      plans:       document.getElementById('list-plans').innerHTML,
+      issues:      document.getElementById('list-issues').innerHTML,
+    };
+    try {
+      localStorage.setItem('weeklyReportDraft', JSON.stringify(data));
+    } catch(e) { /* silent */ }
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem('weeklyReportDraft');
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      if (data.weekNum)     document.getElementById('weekNum').innerHTML = data.weekNum;
+      if (data.dateRange)   document.getElementById('dateRange').innerHTML = data.dateRange;
+      if (data.author)      document.getElementById('author').innerHTML = data.author;
+      if (data.department)  document.getElementById('department').innerHTML = data.department;
+      if (data.summary)     document.getElementById('summary').innerHTML = data.summary;
+      if (data.accomplishments) document.getElementById('list-accomplishments').innerHTML = data.accomplishments;
+      if (data.plans)       document.getElementById('list-plans').innerHTML = data.plans;
+      if (data.issues)      document.getElementById('list-issues').innerHTML = data.issues;
+    } catch(e) { /* silent */ }
+  }
+
+  // auto-save on input
+  document.addEventListener('input', saveState);
+
+  // auto-save on checkbox toggle (which doesn't fire input)
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('.item-list__checkbox')) {
+      setTimeout(saveState, 50);
+    }
+  });
+
+  // Load saved state
+  loadState();
+
+  // Remove empty placeholder text on form submit / print
+  window.addEventListener('beforeprint', function() {
+    document.querySelectorAll('[contenteditable]:empty').forEach(el => {
+      if (el.textContent.trim() === '') el.innerHTML = '';
+    });
+  });
+</script>
+
+</body>
+</html>

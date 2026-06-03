@@ -1,0 +1,22 @@
+{
+  "name": "agents-html-hub-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server for deploying Agent-generated HTML pages to a shared team hub",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch & sleep 1 && node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "express": "^5.1.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.10.0",
+    "typescript": "^5.8.3"
+  }
+}

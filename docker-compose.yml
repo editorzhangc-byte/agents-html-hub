@@ -1,0 +1,16 @@
+services:
+  agents-html-hub:
+    build:
+      context: ./mcp-server
+    container_name: agents-html-hub
+    ports:
+      - "3100:3100"
+    volumes:
+      - hub_pages:/app/public/pages
+      - hub_data:/app/data
+      - ./shared_uploads:/tmp/upload
+    restart: unless-stopped
+
+volumes:
+  hub_pages:
+  hub_data:
